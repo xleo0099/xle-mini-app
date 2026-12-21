@@ -46,21 +46,27 @@
       if (!response.ok) throw new Error("API недоступен или авторизация не прошла");
       const data = await response.json();
       if (data.support_username) document.body.dataset.support = data.support_username;
-      $("userName").innerHTML = escapeHtml(data.user?.first_name || "Пользователь") + " <span>›</span>";
+      const firstName = data.user?.first_name || "";
+      const lastName = data.user?.last_name || "";
+      const fullName = [firstName, lastName].filter(Boolean).join(" ").trim();
+      $("userName").textContent = fullName || "Пользователь";
       const sub = data.subscription;
       if (sub && sub.status === "active") {
         $("planName").textContent = sub.plan || "Активная подписка";
-        $("planShort").textContent = sub.plan || "Активна";
+        $("connectionStatus").classList.remove("inactive");
+        $("connectionStatus").classList.add("active");
         $("planDescription").textContent = sub.expires_at ? "Действует до " + formatDate(sub.expires_at) : "Подписка активна";
         $("daysLeft").textContent = daysUntil(sub.expires_at);
-        $("connectionStatus").textContent = "Подписка активна";
+        $("connectionStatus").textContent = "Активна";
         $("activityText").textContent = "Подписка XLE активна";
+        $("planSelect").value = "";
       } else {
-        $("planName").textContent = "Пока нет подписки";
-        $("planShort").textContent = "Не активна";
-        $("planDescription").textContent = "Выберите подходящий план XLE";
+        $("planName").textContent = "Нет активной подписки";
+        $("planDescription").textContent = "Выберите тариф для оформления подписки.";
         $("daysLeft").textContent = "—";
-        $("connectionStatus").textContent = "Нет подписки";
+        $("connectionStatus").textContent = "Не активна";
+        $("connectionStatus").classList.remove("active");
+        $("connectionStatus").classList.add("inactive");
         $("activityText").textContent = "Активная подписка не найдена";
       }
     } catch (_) {
@@ -74,7 +80,6 @@
   }
   $("plansBtn")?.addEventListener("click", () => $("balanceSection")?.scrollIntoView({ behavior:"smooth", block:"center" }));
   $("paymentBtn")?.addEventListener("click", () => toast("Оплата пока не подключена. Баланс будет доступен после интеграции платёжной системы."));
-  $("copyLinkBtn")?.addEventListener("click", () => toast("Персональная ссылка появится после подключения VPN-системы."));
   $("serversBtn")?.addEventListener("click", () => {
     $("serverPill")?.scrollIntoView({ behavior:"smooth", block:"center" });
     toast("Список локаций появится после подключения VPN-серверов.");
@@ -83,7 +88,6 @@
   $("devicesBtn")?.addEventListener("click", () => toast("Управление устройствами будет связано с системой VPN-ключей."));
   $("supportBtn")?.addEventListener("click", openSupport);
   $("writeSupport")?.addEventListener("click", openSupport);
-  $("profileBtn")?.addEventListener("click", () => $("welcome")?.scrollIntoView({ behavior:"smooth" }));
   document.querySelectorAll(".bottom-nav button").forEach(button => {
     button.addEventListener("click", () => {
       document.querySelectorAll(".bottom-nav button").forEach(item => item.classList.toggle("active", item === button));
