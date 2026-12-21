@@ -11,25 +11,29 @@
 <body>
 <div class="app-shell">
   <header class="topbar">
-    <div class="brand"><div class="logo">X</div><div><b>XLE VPN</b><small>YOUR INTERNET. YOUR RULES.</small></div></div>
-    <button class="icon-btn" id="profileBtn" aria-label="Профиль"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg></button>
+    <div class="brand"><div class="logo logo-wordmark" aria-label="Логотип XLE">XLE</div><div><b>XLE VPN</b><small>ТВОЙ ИНТЕРНЕТ. ТВОИ ПРАВИЛА.</small></div></div>
   </header>
   <main>
-    <section class="welcome glass">
-      <div class="avatar">X</div>
-      <div class="welcome-copy"><span class="muted">Добро пожаловать,</span><h1 id="userName">Пользователь</h1><p>Ваш личный кабинет XLE</p></div>
-      <span class="welcome-mark">XLE</span>
+    <section class="welcome">
+      <div class="welcome-copy"><span class="muted">Добро пожаловать,</span><h1 id="userName">Пользователь</h1></div>
     </section>
 
     <section class="subscription glass" id="planSection">
       <div class="section-line">
-        <div><span class="eyebrow">МОЯ ПОДПИСКА</span><h2 id="planName">Пока нет подписки</h2></div>
-        <span class="status" id="connectionStatus">Не активна</span>
+        <div><span class="eyebrow">МОЯ ПОДПИСКА</span><h2 id="planName">Нет активной подписки</h2></div>
+        <span class="status inactive" id="connectionStatus">Не активна</span>
       </div>
       <div class="days-block"><strong id="daysLeft">—</strong><span>до окончания подписки</span></div>
       <div class="progress-track"><span class="progress-fill"></span></div>
-      <div class="subscription-foot"><span>Тариф</span><b id="planShort">Не активна</b></div>
-      <p class="sub-description" id="planDescription">Выберите подходящий план XLE</p>
+      <div class="subscription-foot"><label for="planSelect">Выберите тариф</label></div>
+      <select class="plan-select" id="planSelect">
+        <option value="">Выберите подходящий тариф</option>
+        <option value="1">1 месяц</option>
+        <option value="3">3 месяца</option>
+        <option value="6">6 месяцев</option>
+        <option value="12">12 месяцев</option>
+      </select>
+      <p class="sub-description" id="planDescription">Тариф можно будет оформить после подключения оплаты.</p>
     </section>
 
     <section class="stats">
@@ -38,9 +42,8 @@
     </section>
 
     <section class="subscription-link glass">
-      <div class="section-line"><div><span class="eyebrow">ПОДКЛЮЧЕНИЕ</span><h3>Моя ссылка подключения</h3></div><span class="link-symbol"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.1 0l3-3A5 5 0 0 0 13 2.9l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3A5 5 0 0 0 11 21.1l1.7-1.7"/></svg></span></div>
+      <div class="section-line"><div><span class="eyebrow">ПОДКЛЮЧЕНИЕ</span><h3>Моя ссылка подключения</h3></div></div>
       <div class="link-field" id="subscriptionLink">Ссылка появится после оформления подписки</div>
-      <button class="subtle-button" id="copyLinkBtn" disabled><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Скопировать ссылку</button>
     </section>
 
     <section class="actions glass">
