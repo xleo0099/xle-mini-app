@@ -46,6 +46,7 @@
       if (!response.ok) throw new Error("API недоступен или авторизация не прошла");
       const data = await response.json();
       if (data.support_username) document.body.dataset.support = data.support_username;
+      if ($("paymentBalance")) $("paymentBalance").textContent = $("balanceValue").textContent;
       const firstName = data.user?.first_name || "";
       const lastName = data.user?.last_name || "";
       const fullName = [firstName, lastName].filter(Boolean).join(" ").trim();
@@ -88,31 +89,14 @@
     const monthLabel = months === "1" ? "месяц" : months === "3" ? "3 месяца" : months === "6" ? "6 месяцев" : "12 месяцев";
     $("planDescription").textContent = "Выбран тариф: " + monthLabel + ". Оформление подключим на следующем этапе.";
   });
-  function goToAction(actionId) {
-    const target = $(actionId);
-    target?.scrollIntoView({ behavior:"smooth", block:"center" });
-    target?.focus({ preventScroll:true });
-  }
-  $("renewBtn")?.addEventListener("click", () => goToAction("paymentBtn"));
-  $("howToConnectBtn")?.addEventListener("click", () => goToAction("instructionBtn"));
-  $("paymentBtn")?.addEventListener("click", () => toast("Оплата пока не подключена. Баланс будет доступен после интеграции платёжной системы."));
-  $("serversBtn")?.addEventListener("click", () => {
-    $("serverPill")?.scrollIntoView({ behavior:"smooth", block:"center" });
-    toast("Список локаций появится после подключения VPN-серверов.");
-  });
-  $("instructionBtn")?.addEventListener("click", () => toast("Инструкции для Happ и v2rayTun добавим в следующий этап."));
-  $("devicesBtn")?.addEventListener("click", () => toast("Управление устройствами будет связано с системой VPN-ключей."));
-  $("supportBtn")?.addEventListener("click", openSupport);
-  $("writeSupport")?.addEventListener("click", openSupport);
-  document.querySelectorAll(".bottom-nav button").forEach(button => {
-    button.addEventListener("click", () => {
-      document.querySelectorAll(".bottom-nav button").forEach(item => item.classList.toggle("active", item === button));
-      const tab = button.dataset.tab;
-      const targets = { home: document.querySelector(".welcome"), payment: $("balanceSection"), servers: $("serverPill"), profile: document.querySelector(".welcome") };
-      targets[tab]?.scrollIntoView({ behavior:"smooth", block:"center" });
-      if (tab === "servers") toast("Серверные локации появятся после подключения VPN-инфраструктуры.");
-      if (tab === "payment") toast("Платёжный модуль ещё не подключён.");
+  function showPage(page) {
+    const pages = { home:"homePage", payment:"paymentPage", servers:"serversPage", instruction:"instructionPage" };
+    Object.entries(pages).forEach(([key, id]) => {
+      const element = $(id);
+      if (element) element.hidden = key !== page;
     });
+    document.querySelectorAll(".bottom-nav button").forEach(button => {
+    button.addEventListener("click", () => showPage(button.dataset.tab));
   });
   loadAccount();
 })();
