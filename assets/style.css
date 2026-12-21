@@ -82,3 +82,16 @@ button:disabled{cursor:default;opacity:.45}
 .subscription .stat-icon{margin-bottom:9px}
 .subscription .subscription-link{padding:15px 0 0;margin:14px 0 0;border-top:1px solid var(--line)}
 .subscription .subscription-link .link-field{margin-top:12px}
+
+
+/* Devices page */
+.devices-page .devices-summary{display:flex;align-items:center;justify-content:space-between;margin:22px 0 16px;padding:16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}
+.devices-summary div span{display:block;color:var(--muted);font-size:10px;margin-bottom:7px}
+.devices-summary strong{font-size:23px;font-weight:700}
+.devices-summary-icon,.devices-empty-icon{width:39px;height:39px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:rgba(105,132,177,.08);color:#aab9d1}
+.devices-summary-icon .ui-icon,.devices-empty-icon .ui-icon{width:20px;height:20px}
+.devices-empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:25px 17px;border:1px dashed rgba(143,164,199,.17);border-radius:14px;background:rgba(3,6,12,.16)}
+.devices-empty-icon{margin-bottom:13px}
+.devices-empty strong{font-size:12px;font-weight:650}
+.devices-empty p{max-width:290px;margin-top:8px;color:var(--muted);font-size:10px;line-height:1.65}
+.devices-hint{margin-top:15px;padding:12px 13px;border-radius:11px;background:rgba(105,132,177,.055);color:#8492aa;font-size:10px;line-height:1.6}
