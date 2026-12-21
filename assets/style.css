@@ -83,3 +83,8 @@ button:disabled{cursor:default;opacity:.45}
 .subscription .subscription-link{padding:15px 0 0;margin:14px 0 0;border-top:1px solid var(--line)}
 .subscription .subscription-link .link-field{margin-top:12px}
 
+
+/* Back navigation for secondary Mini App pages */
+.back-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 13px;border:1px solid rgba(143,164,199,.16);border-radius:11px;background:rgba(255,255,255,.035);color:#c4cfdf;font-size:11px;font-weight:600}
+.back-button span{font-size:17px;line-height:1}
+.back-button[hidden]{display:none!important}
