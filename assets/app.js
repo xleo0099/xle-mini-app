@@ -178,10 +178,9 @@
     }
   }
 
-  const pageHistory = [];
   let currentPage = "home";
 
-  function showPage(page, remember = true) {
+  function showPage(page) {
     const pages = {
       home: "homePage",
       devices: "devicesPage",
@@ -193,7 +192,6 @@
     if (!pages[page]) page = "home";
     if (page === currentPage) return;
 
-    if (remember) pageHistory.push(currentPage);
     currentPage = page;
 
     Object.entries(pages).forEach(([key, id]) => {
@@ -205,19 +203,9 @@
       button.classList.toggle("active", button.dataset.tab === page);
     });
 
-    const backButton = $("backBtn");
-    if (backButton) backButton.hidden = page === "home";
-
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function goBack() {
-    const previousPage = pageHistory.pop() || "home";
-    showPage(previousPage, false);
-  }
-
-  $("backBtn")?.addEventListener("click", goBack);
-  $("devicesBackBtn")?.addEventListener("click", goBack);
 
   // Bottom navigation
   document.querySelectorAll(".bottom-nav button[data-tab]").forEach(button => {
