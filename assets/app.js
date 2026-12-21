@@ -25,9 +25,6 @@
     const days = Math.ceil((d.getTime() - Date.now()) / 86400000);
     return days < 0 ? "Истекла" : days + " дн.";
   }
-  function hideLoadingScreen() {
-    $("loadingScreen")?.classList.add("is-hidden");
-  }
   async function loadAccount() {
     try {
       const initData = tg?.initData || "";
@@ -68,8 +65,6 @@
       }
     } catch (_) {
       $("activityText").textContent = "Данные аккаунта пока недоступны: API ещё не опубликован.";
-    } finally {
-      hideLoadingScreen();
     }
   }
   function openSupport() {
