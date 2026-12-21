@@ -14,6 +14,7 @@
     <div class="brand"><div class="logo" aria-label="Логотип X">X</div><div><b>XLE VPN</b><small>ТВОЙ ИНТЕРНЕТ. ТВОИ ПРАВИЛА.</small></div></div>
   </header>
   <main>
+    <div id="homePage">
     <section class="welcome">
       <div class="welcome-copy"><span class="muted">Добро пожаловать,</span><h1 id="userName">Пользователь</h1></div>
     </section>
@@ -66,12 +67,34 @@
       <button id="writeSupport">Написать <span>›</span></button>
     </section>
     <p class="activity-note" id="activityText">Добро пожаловать в XLE</p>
+    </div>
+    <section class="page-section glass" id="paymentPage" hidden>
+      <span class="eyebrow">УПРАВЛЕНИЕ СРЕДСТВАМИ</span>
+      <h2>Оплата</h2>
+      <p class="page-description">Выберите тариф в разделе «Моя подписка» на главной странице, затем вернитесь сюда для оплаты.</p>
+      <div class="page-info"><span>Текущий баланс</span><strong id="paymentBalance">—</strong></div>
+      <button class="page-action" id="paymentPageBtn" type="button">Пополнить баланс</button>
+      <p class="page-note">Приём платежей пока не подключён. Оплата станет доступна после интеграции платёжной системы.</p>
+    </section>
+    <section class="page-section glass" id="instructionPage" hidden>
+      <span class="eyebrow">НАСТРОЙКА ПОДКЛЮЧЕНИЯ</span>
+      <h2>Инструкция</h2>
+      <p class="page-description">Здесь будут пошаговые инструкции по подключению XLE VPN на вашем устройстве.</p>
+      <div class="instruction-item"><strong>1. Получите ссылку подключения</strong><p>Оформите подписку — персональная ссылка появится в блоке «Моя ссылка подключения» на главной странице.</p></div>
+      <div class="instruction-item"><strong>2. Установите VPN-клиент</strong><p>Инструкции для Happ и v2rayTun появятся здесь после подготовки конфигураций.</p></div>
+      <div class="instruction-item"><strong>3. Добавьте подписку</strong><p>Скопируйте персональную ссылку и добавьте её в приложение. Подробные шаги будут добавлены отдельно.</p></div>
+    </section>
+    <section class="page-section glass" id="serversPage" hidden>
+      <span class="eyebrow">ИНФРАСТРУКТУРА</span>
+      <h2>Серверы</h2>
+      <p class="page-description">Список доступных локаций появится после подключения VPN-серверов.</p>
+    </section>
   </main>
   <nav class="bottom-nav">
     <button class="active" data-tab="home"><i><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></i><span>Главная</span></button>
     <button data-tab="payment"><i><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M2.5 9h19M6.5 15h4"/></svg></i><span>Оплата</span></button>
     <button data-tab="servers"><i><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.8 9h18.4M2.8 15h18.4M12 2.5a15 15 0 0 1 0 19M12 2.5a15 15 0 0 0 0 19"/></svg></i><span>Серверы</span></button>
-    <button data-tab="profile"><i><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg></i><span>Профиль</span></button>
+    <button data-tab="instruction"><i><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 4.5v17.5M8 6h8M8 10h8"/></svg></i><span>Инструкция</span></button>
   </nav>
 </div>
 <div class="toast" id="toast" role="status"></div>
