@@ -1,62 +1,57 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#090811"><title>XLE — личный кабинет</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090811">
+  <title>XLE VPN — Личный кабинет</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="stylesheet" href="./assets/style.css">
 </head>
 <body>
 <div class="app-shell">
   <header class="topbar">
-    <div class="brand"><div class="logo">X</div><div><b>XLE VPN</b><small>ТВОЙ ИНТЕРНЕТ — ТВОИ ПРАВИЛА</small></div></div>
-    <button class="icon-btn" id="profileBtn" aria-label="Профиль">⌘</button>
+    <div class="brand"><div class="logo">X</div><div><b>XLE VPN</b><small>YOUR INTERNET. YOUR RULES.</small></div></div>
+    <button class="icon-btn" id="profileBtn" aria-label="Профиль">♙</button>
   </header>
-
   <main>
     <section class="welcome panel">
       <div class="avatar">✦</div>
       <div class="welcome-copy"><span class="muted">Добро пожаловать,</span><h1 id="userName">Пользователь <span>›</span></h1><p>Ваш личный кабинет XLE</p></div>
       <div class="orb"></div>
     </section>
-
     <section class="connection panel">
       <div class="connection-meta"><span class="dot"></span><div><small>СТАТУС СЕРВИСА</small><strong id="connectionStatus">Готов к работе</strong></div></div>
       <button class="power" id="connectBtn" aria-label="Подключение"><span>⏻</span></button>
       <div class="uptime"><span>◷</span><div><small>ВАША ПОДПИСКА</small><strong id="planShort">Не активна</strong></div></div>
-      <div class="server-pill">◎ <span id="serverName">Выберите сервер</span> <span class="chevron">⌄</span></div>
-      <p class="connect-note" id="connectNote">Управление VPN-подключением появится после интеграции с VPN-сервером.</p>
+      <div class="server-pill" id="serverPill">◎ <span id="serverName">Выберите сервер</span><span class="chevron">⌄</span></div>
+      <p class="connect-note" id="connectNote">VPN-подключение появится после настройки серверной инфраструктуры.</p>
     </section>
-
     <section class="stats">
-      <article class="stat panel"><span class="stat-icon">↕</span><b>—</b><small>Трафик</small></article>
+      <article class="stat panel"><span class="stat-icon">⇅</span><b id="trafficValue">—</b><small>Трафик</small></article>
       <article class="stat panel"><span class="stat-icon">◷</span><b id="daysLeft">—</b><small>До окончания</small></article>
-      <article class="stat panel"><span class="stat-icon">◇</span><b>Защита</b><small>Статус сервиса</small></article>
+      <article class="stat panel"><span class="stat-icon">◇</span><b id="securityStatus">Защита</b><small>Статус сервиса</small></article>
     </section>
-
-    <section class="plan panel">
+    <section class="plan panel" id="planSection">
       <div class="plan-top"><span class="crown">♛</span><span>ВАШ ТАРИФ</span><button id="plansBtn">Тарифы <b>›</b></button></div>
-      <h2 id="planName">Пока нет подписки</h2><p id="planDescription">Выберите подходящий план XLE</p>
-      <div class="plan-art">X</div>
+      <h2 id="planName">Пока нет подписки</h2><p id="planDescription">Выберите подходящий план XLE</p><div class="plan-art">X</div>
     </section>
-
+    <section class="balance panel" id="balanceSection">
+      <div><small>ВАШ БАЛАНС</small><h2 id="balanceValue">0 ₽</h2><p>Средства на вашем аккаунте</p></div>
+      <button id="paymentBtn">Пополнить <span>›</span></button>
+    </section>
     <section class="actions panel">
       <div class="section-head"><h3>Быстрые действия</h3><span>ВСЁ НЕОБХОДИМОЕ</span></div>
       <div class="action-grid">
         <button class="action" id="serversBtn"><i>◎</i><span>Серверы</span></button>
         <button class="action" id="instructionBtn"><i>▤</i><span>Инструкция</span></button>
-        <button class="action" id="paymentBtn"><i>▣</i><span>Оплата</span></button>
+        <button class="action" id="devicesBtn"><i>▣</i><span>Устройства</span></button>
         <button class="action" id="supportBtn"><i>?</i><span>Поддержка</span></button>
       </div>
     </section>
-
-    <section class="activity panel">
-      <div class="activity-icon">◷</div><div><b>История активности</b><p id="activityText">Добро пожаловать в XLE</p></div><span class="activity-tag">XLE</span>
-    </section>
-
+    <section class="activity panel"><div class="activity-icon">◷</div><div><b>История активности</b><p id="activityText">Добро пожаловать в XLE</p></div><span class="activity-tag">XLE</span></section>
     <section class="support panel"><div class="headset">♧</div><div><b>Нужна помощь?</b><p>Поддержка всегда на связи</p></div><button id="writeSupport">Написать <span>›</span></button></section>
   </main>
-
   <nav class="bottom-nav">
     <button class="active" data-tab="home"><i>▦</i><span>Главная</span></button>
     <button data-tab="payment"><i>▤</i><span>Оплата</span></button>
@@ -66,4 +61,5 @@
 </div>
 <div class="toast" id="toast" role="status"></div>
 <script src="./assets/app.js"></script>
-</body></html>
+</body>
+</html>
