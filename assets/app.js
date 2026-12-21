@@ -79,6 +79,15 @@
     else window.open("https://t.me/" + username, "_blank", "noopener");
   }
   $("plansBtn")?.addEventListener("click", () => $("balanceSection")?.scrollIntoView({ behavior:"smooth", block:"center" }));
+  $("planSelect")?.addEventListener("change", event => {
+    const months = event.target.value;
+    if (!months) {
+      $("planDescription").textContent = "Выберите тариф для оформления подписки.";
+      return;
+    }
+    const monthLabel = months === "1" ? "месяц" : months === "3" ? "3 месяца" : months === "6" ? "6 месяцев" : "12 месяцев";
+    $("planDescription").textContent = "Выбран тариф: " + monthLabel + ". Оформление подключим на следующем этапе.";
+  });
   $("paymentBtn")?.addEventListener("click", () => toast("Оплата пока не подключена. Баланс будет доступен после интеграции платёжной системы."));
   $("serversBtn")?.addEventListener("click", () => {
     $("serverPill")?.scrollIntoView({ behavior:"smooth", block:"center" });
