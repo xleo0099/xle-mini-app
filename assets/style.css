@@ -41,3 +41,18 @@ button:disabled{cursor:default;opacity:.45}
 .support-icon .ui-icon{width:18px;height:18px}
 .bottom-nav i{display:grid;place-items:center;height:22px}
 .bottom-nav i .ui-icon{width:19px;height:19px}
+
+
+/* Cabinet layout refinements */
+.logo-wordmark{font-size:13px;letter-spacing:-.8px;font-weight:800}
+.brand small{font-size:8px;letter-spacing:1px}
+.welcome{display:block;padding:7px 2px 20px;margin-bottom:7px;min-height:0;overflow:visible}
+.welcome-copy .muted{font-size:12px}
+.welcome h1{font-size:25px;line-height:1.2;margin:7px 0 0;font-weight:700;letter-spacing:-.55px}
+.status.inactive{color:#e18b8b;border-color:rgba(210,95,95,.25);background:rgba(170,55,55,.10)}
+.status.active{color:#91c5a6;border-color:rgba(103,174,128,.27);background:rgba(70,140,95,.11)}
+.subscription-foot{justify-content:flex-start;margin-top:16px;margin-bottom:8px}
+.subscription-foot label{color:var(--muted);font-size:11px}
+.plan-select{display:block;width:100%;padding:12px 13px;border:1px solid rgba(143,164,199,.14);border-radius:11px;background:rgba(3,6,12,.42);color:#dce3ef;font:inherit;font-size:11px;outline:none;appearance:auto}
+.plan-select:focus{border-color:rgba(143,164,199,.32)}
+.plan-select option{background:#111827;color:#f0f3f9}
