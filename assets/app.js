@@ -62,9 +62,9 @@
     if (tg?.openTelegramLink) tg.openTelegramLink("https://t.me/" + username);
     else window.open("https://t.me/" + username, "_blank", "noopener");
   }
-  $("connectBtn")?.addEventListener("click", () => toast("VPN-подключение станет доступно после подключения серверов XLE."));
   $("plansBtn")?.addEventListener("click", () => $("balanceSection")?.scrollIntoView({ behavior:"smooth", block:"center" }));
   $("paymentBtn")?.addEventListener("click", () => toast("Оплата пока не подключена. Баланс будет доступен после интеграции платёжной системы."));
+  $("copyLinkBtn")?.addEventListener("click", () => toast("Персональная ссылка появится после подключения VPN-системы."));
   $("serversBtn")?.addEventListener("click", () => {
     $("serverPill")?.scrollIntoView({ behavior:"smooth", block:"center" });
     toast("Список локаций появится после подключения VPN-серверов.");
