@@ -120,7 +120,6 @@
 
       const deviceCount = Number(data.device_count || 0);
       setText("deviceCount", Number.isFinite(deviceCount) ? String(deviceCount) : "0");
-      setText("devicesPageCount", Number.isFinite(deviceCount) ? String(deviceCount) : "0");
 
       const subscription = data.subscription;
 
@@ -183,8 +182,7 @@
       home: "homePage",
       payment: "paymentPage",
       servers: "serversPage",
-      instruction: "instructionPage",
-      devices: "devicesPage"
+      instruction: "instructionPage"
     };
 
     if (!pages[page]) page = "home";
@@ -212,7 +210,6 @@
   $("paymentBtn")?.addEventListener("click", () => showPage("payment"));
   $("serversBtn")?.addEventListener("click", () => showPage("servers"));
   $("instructionBtn")?.addEventListener("click", () => showPage("instruction"));
-  $("devicesBtn")?.addEventListener("click", () => showPage("devices"));
 
   $("writeSupport")?.addEventListener("click", openSupport);
 
