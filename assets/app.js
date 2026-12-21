@@ -25,14 +25,27 @@
     const days = Math.ceil((d.getTime() - Date.now()) / 86400000);
     return days < 0 ? "Истекла" : days + " дн.";
   }
+  function hideLoadingScreen() {
+    $("loadingScreen")?.classList.add("is-hidden");
+  }
   async function loadAccount() {
-    const initData = tg?.initData || "";
-    if (!initData) {
-      $("activityText").textContent = "Откройте кабинет через Telegram, чтобы загрузить данные аккаунта.";
-      return;
-    }
     try {
-      const response = await fetch("/api/me", { headers: { "X-Telegram-Init-Data": initData } });
+      const initData = tg?.initData || "";
+      if (!initData) {
+        $("activityText").textContent = "Откройте кабинет через Telegram, чтобы загрузить данные аккаунта.";
+        return;
+      }
+      const controller = new AbortController();
+      const requestTimer = setTimeout(() => controller.abort(), 10000);
+      let response;
+      try {
+        response = await fetch("/api/me", {
+          headers: { "X-Telegram-Init-Data": initData },
+          signal: controller.signal
+        });
+      } finally {
+        clearTimeout(requestTimer);
+      }
       if (!response.ok) throw new Error("API недоступен или авторизация не прошла");
       const data = await response.json();
       if (data.support_username) document.body.dataset.support = data.support_username;
@@ -55,6 +68,8 @@
       }
     } catch (_) {
       $("activityText").textContent = "Данные аккаунта пока недоступны: API ещё не опубликован.";
+    } finally {
+      hideLoadingScreen();
     }
   }
   function openSupport() {
