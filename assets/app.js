@@ -88,6 +88,13 @@
     const monthLabel = months === "1" ? "месяц" : months === "3" ? "3 месяца" : months === "6" ? "6 месяцев" : "12 месяцев";
     $("planDescription").textContent = "Выбран тариф: " + monthLabel + ". Оформление подключим на следующем этапе.";
   });
+  function goToAction(actionId) {
+    const target = $(actionId);
+    target?.scrollIntoView({ behavior:"smooth", block:"center" });
+    target?.focus({ preventScroll:true });
+  }
+  $("renewBtn")?.addEventListener("click", () => goToAction("paymentBtn"));
+  $("howToConnectBtn")?.addEventListener("click", () => goToAction("instructionBtn"));
   $("paymentBtn")?.addEventListener("click", () => toast("Оплата пока не подключена. Баланс будет доступен после интеграции платёжной системы."));
   $("serversBtn")?.addEventListener("click", () => {
     $("serverPill")?.scrollIntoView({ behavior:"smooth", block:"center" });
