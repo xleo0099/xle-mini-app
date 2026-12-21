@@ -217,6 +217,7 @@
   }
 
   $("backBtn")?.addEventListener("click", goBack);
+  $("devicesBackBtn")?.addEventListener("click", goBack);
 
   // Bottom navigation
   document.querySelectorAll(".bottom-nav button[data-tab]").forEach(button => {
