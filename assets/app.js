@@ -1,102 +1,249 @@
 (() => {
   const tg = window.Telegram?.WebApp;
-  try { tg?.ready(); tg?.expand(); } catch (_) {}
+  try {
+    tg?.ready();
+    tg?.expand();
+  } catch (_) {}
+
   const $ = id => document.getElementById(id);
+  const API_BASE_URL = String(window.XLE_API_BASE_URL || "").replace(/\/+$/, "");
   let toastTimer;
+
   function toast(message) {
     const el = $("toast");
     if (!el) return;
+
     el.textContent = message;
     el.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
   }
-  function escapeHtml(value) {
-    return String(value).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
-  }
+
   function formatDate(value) {
-    const d = new Date(value);
-    return Number.isNaN(d.getTime()) ? value : d.toLocaleDateString("ru-RU", { day:"numeric", month:"long", year:"numeric" });
+    if (!value) return "—";
+
+    const date = new Date(value);
+    return Number.isNaN(date.getTime())
+      ? "—"
+      : date.toLocaleDateString("ru-RU", {
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        });
   }
+
   function daysUntil(value) {
     if (!value) return "—";
-    const d = new Date(value);
-    if (Number.isNaN(d.getTime())) return "—";
-    const days = Math.ceil((d.getTime() - Date.now()) / 86400000);
+
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "—";
+
+    const days = Math.ceil((date.getTime() - Date.now()) / 86400000);
     return days < 0 ? "Истекла" : days + " дн.";
   }
+
+  function setText(id, value) {
+    const element = $(id);
+    if (element) element.textContent = value;
+  }
+
   async function loadAccount() {
+    const activity = $("activityText");
+    const initData = tg?.initData || "";
+
+    if (!initData) {
+      setText(
+        "activityText",
+        "Откройте кабинет через Telegram, чтобы загрузить данные аккаунта."
+      );
+      return;
+    }
+
+    // GitHub Pages is a static host. The backend must have its own HTTPS address.
+    if (!API_BASE_URL && location.hostname.endsWith("github.io")) {
+      setText(
+        "activityText",
+        "Данные аккаунта пока недоступны: адрес API ещё не настроен."
+      );
+      return;
+    }
+
     try {
-      const initData = tg?.initData || "";
-      if (!initData) {
-        $("activityText").textContent = "Откройте кабинет через Telegram, чтобы загрузить данные аккаунта.";
-        return;
-      }
       const controller = new AbortController();
       const requestTimer = setTimeout(() => controller.abort(), 10000);
       let response;
+
       try {
-        response = await fetch("/api/me", {
-          headers: { "X-Telegram-Init-Data": initData },
+        const apiUrl = API_BASE_URL
+          ? API_BASE_URL + "/api/me"
+          : "/api/me";
+
+        response = await fetch(apiUrl, {
+          method: "GET",
+          headers: {
+            "X-Telegram-Init-Data": initData
+          },
           signal: controller.signal
         });
       } finally {
         clearTimeout(requestTimer);
       }
-      if (!response.ok) throw new Error("API недоступен или авторизация не прошла");
-      const data = await response.json();
-      if (data.support_username) document.body.dataset.support = data.support_username;
-      if ($("paymentBalance")) $("paymentBalance").textContent = $("balanceValue").textContent;
-      const firstName = data.user?.first_name || "";
-      const lastName = data.user?.last_name || "";
-      const fullName = [firstName, lastName].filter(Boolean).join(" ").trim();
-      $("userName").textContent = fullName || "Пользователь";
-      const sub = data.subscription;
-      if (sub && sub.status === "active") {
-        $("planName").textContent = sub.plan || "Активная подписка";
-        $("connectionStatus").classList.remove("inactive");
-        $("connectionStatus").classList.add("active");
-        $("planDescription").textContent = sub.expires_at ? "Действует до " + formatDate(sub.expires_at) : "Подписка активна";
-        $("daysLeft").textContent = daysUntil(sub.expires_at);
-        $("connectionStatus").textContent = "Активна";
-        $("activityText").textContent = "Подписка XLE активна";
-        $("planSelect").value = "";
-      } else {
-        $("planName").textContent = "Нет активной подписки";
-        $("planDescription").textContent = "Выберите тариф для оформления подписки.";
-        $("daysLeft").textContent = "—";
-        $("connectionStatus").textContent = "Не активна";
-        $("connectionStatus").classList.remove("active");
-        $("connectionStatus").classList.add("inactive");
-        $("activityText").textContent = "Активная подписка не найдена";
+
+      if (!response.ok) {
+        throw new Error("API request failed: " + response.status);
       }
-    } catch (_) {
-      $("activityText").textContent = "Данные аккаунта пока недоступны: API ещё не опубликован.";
+
+      const data = await response.json();
+
+      if (data.support_username) {
+        document.body.dataset.support = String(data.support_username).replace(/^@/, "");
+      }
+
+      const telegramUser = tg?.initDataUnsafe?.user || {};
+      const firstName = data.user?.first_name || telegramUser.first_name || "";
+      const lastName = data.user?.last_name || telegramUser.last_name || "";
+      const fullName = [firstName, lastName].filter(Boolean).join(" ").trim();
+
+      setText("userName", fullName || "Пользователь");
+
+      const balance = Number.isFinite(Number(data.balance))
+        ? Number(data.balance)
+        : Number(data.balance_minor || 0) / 100;
+
+      const formattedBalance = balance.toLocaleString("ru-RU", {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2
+      }) + " ₽";
+
+      setText("balanceValue", formattedBalance);
+      setText("paymentBalance", formattedBalance);
+
+      const deviceCount = Number(data.device_count || 0);
+      setText("deviceCount", Number.isFinite(deviceCount) ? String(deviceCount) : "0");
+
+      const subscription = data.subscription;
+
+      if (subscription && subscription.status === "active") {
+        setText("planName", subscription.plan || "Активная подписка");
+        setText("connectionStatus", "Активна");
+        setText(
+          "planDescription",
+          subscription.expires_at
+            ? "Действует до " + formatDate(subscription.expires_at)
+            : "Подписка активна"
+        );
+        setText("daysLeft", daysUntil(subscription.expires_at));
+        setText("activityText", "Подписка XLE активна");
+
+        $("connectionStatus")?.classList.remove("inactive");
+        $("connectionStatus")?.classList.add("active");
+
+        if ($("planSelect")) $("planSelect").value = "";
+      } else {
+        setText("planName", "Нет активной подписки");
+        setText("planDescription", "Выберите тариф для оформления подписки.");
+        setText("daysLeft", "—");
+        setText("connectionStatus", "Не активна");
+        setText("activityText", "Активная подписка не найдена");
+
+        $("connectionStatus")?.classList.remove("active");
+        $("connectionStatus")?.classList.add("inactive");
+      }
+
+      if (data.subscription_url) {
+        setText("subscriptionLink", data.subscription_url);
+      } else {
+        setText(
+          "subscriptionLink",
+          "Ссылка появится после оформления подписки"
+        );
+      }
+    } catch (error) {
+      setText(
+        "activityText",
+        "Не удалось загрузить данные аккаунта. Проверьте доступность API."
+      );
     }
   }
+
   function openSupport() {
     const username = document.body.dataset.support || "xle_support";
-    if (tg?.openTelegramLink) tg.openTelegramLink("https://t.me/" + username);
-    else window.open("https://t.me/" + username, "_blank", "noopener");
-  }
-  $("plansBtn")?.addEventListener("click", () => $("balanceSection")?.scrollIntoView({ behavior:"smooth", block:"center" }));
-  $("planSelect")?.addEventListener("change", event => {
-    const months = event.target.value;
-    if (!months) {
-      $("planDescription").textContent = "Выберите тариф для оформления подписки.";
-      return;
+    const url = "https://t.me/" + username;
+
+    if (tg?.openTelegramLink) {
+      tg.openTelegramLink(url);
+    } else {
+      window.open(url, "_blank", "noopener");
     }
-    const monthLabel = months === "1" ? "месяц" : months === "3" ? "3 месяца" : months === "6" ? "6 месяцев" : "12 месяцев";
-    $("planDescription").textContent = "Выбран тариф: " + monthLabel + ". Оформление подключим на следующем этапе.";
-  });
+  }
+
   function showPage(page) {
-    const pages = { home:"homePage", payment:"paymentPage", servers:"serversPage", instruction:"instructionPage" };
+    const pages = {
+      home: "homePage",
+      payment: "paymentPage",
+      servers: "serversPage",
+      instruction: "instructionPage"
+    };
+
+    if (!pages[page]) page = "home";
+
     Object.entries(pages).forEach(([key, id]) => {
       const element = $(id);
       if (element) element.hidden = key !== page;
     });
+
     document.querySelectorAll(".bottom-nav button").forEach(button => {
+      button.classList.toggle("active", button.dataset.tab === page);
+    });
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // Bottom navigation
+  document.querySelectorAll(".bottom-nav button[data-tab]").forEach(button => {
     button.addEventListener("click", () => showPage(button.dataset.tab));
   });
+
+  // Main page actions
+  $("renewBtn")?.addEventListener("click", () => showPage("payment"));
+  $("howToConnectBtn")?.addEventListener("click", () => showPage("instruction"));
+  $("paymentBtn")?.addEventListener("click", () => showPage("payment"));
+  $("serversBtn")?.addEventListener("click", () => showPage("servers"));
+  $("instructionBtn")?.addEventListener("click", () => showPage("instruction"));
+  $("devicesBtn")?.addEventListener("click", () => {
+    toast("Управление устройствами пока находится в разработке.");
+  });
+
+  $("writeSupport")?.addEventListener("click", openSupport);
+
+  $("paymentPageBtn")?.addEventListener("click", () => {
+    toast("Приём платежей пока не подключён.");
+  });
+
+  $("planSelect")?.addEventListener("change", event => {
+    const months = event.target.value;
+
+    if (!months) {
+      setText(
+        "planDescription",
+        "Выберите тариф для оформления подписки."
+      );
+      return;
+    }
+
+    const labels = {
+      "1": "1 месяц",
+      "3": "3 месяца",
+      "6": "6 месяцев",
+      "12": "12 месяцев"
+    };
+
+    setText(
+      "planDescription",
+      "Выбран тариф: " + (labels[months] || months + " месяцев") +
+      ". Оформление подключим на следующем этапе."
+    );
+  });
+
   loadAccount();
 })();
