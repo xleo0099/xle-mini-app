@@ -225,6 +225,14 @@
   $("renewBtn")?.addEventListener("click", () => showPage("payment"));
   $("howToConnectBtn")?.addEventListener("click", () => showPage("instruction"));
   $("paymentBtn")?.addEventListener("click", () => showPage("payment"));
+  $("devicesBtn")?.addEventListener("click", () => {
+    showPage("home");
+    const deviceCard = $("deviceCount")?.closest(".stat");
+    deviceCard?.scrollIntoView({ behavior: "smooth", block: "center" });
+    deviceCard?.classList.add("device-highlight");
+    setTimeout(() => deviceCard?.classList.remove("device-highlight"), 1200);
+  });
+
   $("serversBtn")?.addEventListener("click", () => showPage("servers"));
   $("instructionBtn")?.addEventListener("click", () => showPage("instruction"));
 
