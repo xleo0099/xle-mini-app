@@ -28,3 +28,16 @@ button:disabled{cursor:default;opacity:.45}
 .bottom-nav button{display:flex;flex-direction:column;align-items:center;gap:5px;color:#727f95;background:transparent;font-size:9px}.bottom-nav i{font-size:19px;font-style:normal}.bottom-nav button.active{color:#c0cde0}
 .toast{position:fixed;z-index:20;bottom:88px;left:50%;transform:translateX(-50%) translateY(15px);opacity:0;pointer-events:none;background:rgba(19,27,42,.94);border:1px solid var(--line);backdrop-filter:blur(18px);padding:12px 17px;border-radius:12px;font-size:11px;transition:.25s;max-width:calc(100% - 30px);text-align:center}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media(max-width:380px){.app-shell{padding-left:12px;padding-right:12px}.action{padding:10px}.action span{font-size:9px}}
+
+/* Consistent minimal outline icons */
+.icon-sprite{position:absolute;width:0;height:0;overflow:hidden}
+.ui-icon{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.icon-btn .ui-icon{width:19px;height:19px}
+.stat-icon .ui-icon{width:17px;height:17px}
+.link-symbol .ui-icon{width:16px;height:16px}
+.subtle-button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.subtle-button .ui-icon{width:14px;height:14px}
+.action i .ui-icon{width:19px;height:19px}
+.support-icon .ui-icon{width:18px;height:18px}
+.bottom-nav i{display:grid;place-items:center;height:22px}
+.bottom-nav i .ui-icon{width:19px;height:19px}
