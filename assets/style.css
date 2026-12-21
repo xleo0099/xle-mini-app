@@ -90,3 +90,8 @@ button:disabled{cursor:default;opacity:.45}
 .back-button[hidden]{display:none!important}
 
 .stat.device-highlight{border-color:rgba(143,164,199,.42);background:rgba(105,132,177,.10);transition:background .25s,border-color .25s}
+
+/* Visible back button inside the devices page */
+.page-back-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;margin:0 0 20px;border:1px solid rgba(143,164,199,.20);border-radius:11px;background:rgba(255,255,255,.045);color:#d5deec;font-size:12px;font-weight:600}
+.page-back-button span{font-size:18px;line-height:1}
+.page-back-button:active{background:rgba(105,132,177,.13)}
