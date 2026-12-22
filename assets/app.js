@@ -194,7 +194,7 @@
       setText(
         "deviceCount",
         maxDevices > 0
-          ? \`${deviceCount} / ${maxDevices}\`
+          ? `${deviceCount} / ${maxDevices}`
           : String(deviceCount)
       );
 
@@ -285,127 +285,49 @@
     }
   }
 
-  async function updatePricing() {
-    const requestId = ++pricingRequestId;
-
-    const months = Number(
-      $("planSelect")?.value || 0
-    );
-
-    const devices = Number(
-      $("deviceQuantity")?.value || 0
-    );
-
+  function updatePricing() {
+    const months = Number($("planSelect")?.value || 0);
+    const devices = Number($("deviceQuantity")?.value || 0);
     currentPricing = null;
 
     if (!months || !devices) {
       setText("priceValue", "—");
-      setText(
-        "discountValue",
-        "Выберите параметры подписки"
-      );
+      setText("discountValue", "Выберите срок подписки");
       setText("priceDetails", "");
-      setText("paymentPlanSummary", "Тариф не выбран");
-      setText("paymentTotal", "—");
       return;
     }
 
-    if (
-      !Number.isInteger(months) ||
-      ![1, 3, 6, 12].includes(months)
-    ) {
+    const basePrices = { 1: 95, 3: 240, 6: 430, 12: 760 };
+
+    if (!Object.prototype.hasOwnProperty.call(basePrices, months)) {
       setText("priceValue", "—");
       setText("discountValue", "Некорректный срок подписки");
       return;
     }
 
-    if (
-      !Number.isInteger(devices) ||
-      devices < 1 ||
-      devices > 10
-    ) {
+    if (!Number.isInteger(devices) || devices < 1 || devices > 10) {
       setText("priceValue", "—");
-      setText(
-        "discountValue",
-        "Количество устройств должно быть от 1 до 10"
-      );
+      setText("discountValue", "Выберите от 1 до 10 устройств");
       return;
     }
 
-    setText("priceValue", "Рассчитываем...");
-    setText("discountValue", "Загружаем скидку...");
-    setText("priceDetails", "");
+    const subtotal = basePrices[months] * devices;
+    const discountPercent = devices === 10 ? 20 : devices >= 5 ? 10 : 0;
+    const total = Math.ceil(subtotal * (1 - discountPercent / 100));
+    currentPricing = { months, devices, subtotal, discount_percent: discountPercent, total };
 
-    try {
-      const data = await apiGet(
-        "/api/pricing?months=" +
-        encodeURIComponent(months) +
-        "&devices=" +
-        encodeURIComponent(devices)
-      );
+    const monthLabel = { 1: "1 месяц", 3: "3 месяца", 6: "6 месяцев", 12: "12 месяцев" }[months];
 
-      if (requestId !== pricingRequestId) {
-        return;
-      }
-
-      currentPricing = data;
-
-      const total = formatMoney(data.total);
-      const subtotal = formatMoney(data.subtotal);
-
-      setText("priceValue", total);
-
-      setText(
-        "discountValue",
-        data.discount_percent > 0
-          ? \`Ваша скидка: ${data.discount_percent}%\`
-          : "Скидка появится при покупке от 5 устройств"
-      );
-
-      setText(
-        "priceDetails",
-        \`Без скидки: ${subtotal}\`
-      );
-
-      const monthLabel = {
-        1: "1 месяц",
-        3: "3 месяца",
-        6: "6 месяцев",
-        12: "12 месяцев"
-      }[months];
-
-      setText(
-        "paymentPlanSummary",
-        \`${monthLabel}, устройств: ${devices}\`
-      );
-
-      setText("paymentTotal", total);
-
-    } catch (error) {
-      if (requestId !== pricingRequestId) {
-        return;
-      }
-
-      console.error("XLE pricing error:", error);
-
-      setText("priceValue", "—");
-
-      let message = "Не удалось рассчитать стоимость";
-
-      if (error.message === "telegram_auth_required") {
-        message = "Откройте кабинет через Telegram";
-      } else if (error.message === "invalid_server_response") {
-        message = "Сервер вернул некорректный ответ";
-      } else if (
-        error.message === "invalid_init_data"
-      ) {
-        message = "Ошибка авторизации. Перезапустите Mini App";
-      }
-
-      setText("discountValue", message);
-      setText("priceDetails", "");
-      setText("paymentTotal", "—");
-    }
+    setText("priceValue", formatMoney(total));
+    setText(
+      "discountValue",
+      discountPercent > 0
+        ? `Скидка за количество устройств: ${discountPercent}%`
+        : "Скидка от 5 устройств"
+    );
+    setText("priceDetails", `Без скидки: ${formatMoney(subtotal)}`);
+    setText("paymentPlanSummary", `${monthLabel}, устройств: ${devices}`);
+    setText("paymentTotal", formatMoney(total));
   }
 
   function openSupport() {
@@ -471,53 +393,12 @@
 
   $("renewBtn")?.addEventListener(
     "click",
-    () => {
-      const months = Number(
-        $("planSelect")?.value || 0
-      );
-
-      if (!months) {
-        toast("Сначала выберите срок подписки.");
-        return;
-      }
-
-      if (!currentPricing) {
-        toast("Дождитесь расчёта стоимости.");
-        updatePricing();
-        return;
-      }
-
-      showPage("payment");
-    }
+    () => showPage("payment")
   );
 
   $("howToConnectBtn")?.addEventListener(
     "click",
     () => showPage("instruction")
-  );
-
-  $("paymentBtn")?.addEventListener(
-    "click",
-    () => showPage("payment")
-  );
-
-  $("serversBtn")?.addEventListener(
-    "click",
-    () => showPage("servers")
-  );
-
-  $("instructionBtn")?.addEventListener(
-    "click",
-    () => showPage("instruction")
-  );
-
-  $("devicesBtn")?.addEventListener(
-    "click",
-    () => {
-      toast(
-        "Управление устройствами пока находится в разработке."
-      );
-    }
   );
 
   $("writeSupport")?.addEventListener(
@@ -533,20 +414,6 @@
   $("deviceQuantity")?.addEventListener(
     "change",
     updatePricing
-  );
-
-  $("paymentPageBtn")?.addEventListener(
-    "click",
-    () => {
-      if (!currentPricing) {
-        toast("Сначала выберите срок и количество устройств.");
-        return;
-      }
-
-      toast(
-        "Расчёт готов. Приём платежей пока не подключён."
-      );
-    }
   );
 
   loadAccount();
