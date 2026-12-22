@@ -123,9 +123,7 @@
       telegramProfile.last_name
     ].filter(Boolean).join(" ").trim();
 
-    if (telegramDisplayName) {
-      setText("userName", telegramDisplayName);
-    }
+    setText("userName", telegramDisplayName || " ");
 
     if (!initData) {
       setText(
@@ -161,6 +159,7 @@
       const firstName =
         telegramUser.first_name ||
         data.user?.first_name ||
+        data.user?.full_name ||
         "";
 
       const lastName =
@@ -173,7 +172,7 @@
 
       setText(
         "userName",
-        fullName || "Пользователь"
+        fullName || " "
       );
 
       const balance = Number.isFinite(
@@ -195,16 +194,7 @@
         data.device_count || 0
       );
 
-      const maxDevices = Number(
-        data.subscription?.max_devices || 0
-      );
-
-      setText(
-        "deviceCount",
-        maxDevices > 0
-          ? `${deviceCount} / ${maxDevices}`
-          : String(deviceCount)
-      );
+      setText("deviceCount", String(deviceCount));
 
       const subscription = data.subscription || null;
       const expiryValue = subscription?.expires_at || subscription?.ends_at || null;
@@ -280,28 +270,28 @@
   }
 
   function updatePricing() {
-    const months = Number($("planSelect")?.value || 0);
-    const devices = Number($("deviceQuantity")?.value || 0);
+    const months = Number($("planSelect")?.value || 1);
+    const devices = Number($("deviceQuantity")?.value || 1);
     currentPricing = null;
 
-    if (!months || !devices) {
-      setText("priceValue", "—");
-      setText("discountValue", "Выберите срок подписки");
-      setText("priceDetails", "");
-      return;
-    }
+    document.querySelectorAll(".duration-option[data-months]").forEach(button => {
+      const active = Number(button.dataset.months) === months;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    setText("deviceQuantityValue", String(devices));
 
     const basePrices = { 1: 95, 3: 240, 6: 430, 12: 760 };
-
     if (!Object.prototype.hasOwnProperty.call(basePrices, months)) {
       setText("priceValue", "—");
       setText("discountValue", "Некорректный срок подписки");
+      setText("priceDetails", "");
       return;
     }
-
     if (!Number.isInteger(devices) || devices < 1 || devices > 10) {
       setText("priceValue", "—");
       setText("discountValue", "Выберите от 1 до 10 устройств");
+      setText("priceDetails", "");
       return;
     }
 
@@ -310,18 +300,14 @@
     const total = Math.ceil(subtotal * (1 - discountPercent / 100));
     currentPricing = { months, devices, subtotal, discount_percent: discountPercent, total };
 
-    const monthLabel = { 1: "1 месяц", 3: "3 месяца", 6: "6 месяцев", 12: "12 месяцев" }[months];
-
     setText("priceValue", formatMoney(total));
     setText(
       "discountValue",
       discountPercent > 0
         ? `Скидка за количество устройств: ${discountPercent}%`
-        : "Скидка от 5 устройств"
+        : "Скидка появится при заказе от 5 устройств"
     );
     setText("priceDetails", `Без скидки: ${formatMoney(subtotal)}`);
-    setText("paymentPlanSummary", `${monthLabel}, устройств: ${devices}`);
-    setText("paymentTotal", formatMoney(total));
   }
 
   function openSupport() {
@@ -439,15 +425,24 @@
     openSupport
   );
 
-  $("planSelect")?.addEventListener(
-    "change",
-    updatePricing
-  );
+  document.querySelectorAll(".duration-option[data-months]").forEach(button => {
+    button.addEventListener("click", () => {
+      $("planSelect").value = button.dataset.months;
+      updatePricing();
+    });
+  });
 
-  $("deviceQuantity")?.addEventListener(
-    "change",
-    updatePricing
-  );
+  $("deviceMinus")?.addEventListener("click", () => {
+    const input = $("deviceQuantity");
+    input.value = String(Math.max(1, Number(input.value || 1) - 1));
+    updatePricing();
+  });
+
+  $("devicePlus")?.addEventListener("click", () => {
+    const input = $("deviceQuantity");
+    input.value = String(Math.min(10, Number(input.value || 1) + 1));
+    updatePricing();
+  });
 
   loadAccount();
   updatePricing();
