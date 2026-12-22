@@ -7,103 +7,446 @@
   <title>XLE VPN — Личный кабинет</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="stylesheet" href="./assets/style.css">
+
+  <style>
+    .calculator {
+      margin-top: 16px;
+      padding: 16px;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 16px;
+      background: rgba(255,255,255,.025);
+    }
+
+    .calculator-heading {
+      margin-bottom: 14px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .calculator-label {
+      display: block;
+      margin: 14px 0 8px;
+      color: #a7adbb;
+      font-size: 13px;
+    }
+
+    .calculator-input {
+      display: block;
+      width: 100%;
+      min-height: 46px;
+      padding: 0 13px;
+      color: #fff;
+      background: #111724;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 11px;
+      font: inherit;
+      outline: none;
+    }
+
+    .calculator-input:focus {
+      border-color: #668bff;
+    }
+
+    .calculator-result {
+      margin-top: 18px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(255,255,255,.1);
+    }
+
+    .calculator-total-row,
+    .calculator-discount-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .calculator-total-row span,
+    .calculator-discount-row span {
+      color: #a7adbb;
+      font-size: 13px;
+    }
+
+    .calculator-total {
+      font-size: 25px;
+      font-weight: 800;
+    }
+
+    .calculator-discount {
+      margin-top: 12px;
+      color: #8db9ff;
+      font-size: 13px;
+    }
+
+    .calculator-details {
+      margin-top: 7px;
+      color: #8c94a5;
+      font-size: 12px;
+    }
+
+    .payment-summary {
+      margin: 18px 0;
+      padding: 16px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 14px;
+      background: rgba(255,255,255,.025);
+    }
+
+    .payment-summary p {
+      margin: 8px 0;
+      color: #a7adbb;
+      font-size: 13px;
+    }
+
+    .payment-summary strong {
+      color: #fff;
+    }
+
+    .payment-summary .payment-total {
+      margin-top: 14px;
+      font-size: 22px;
+      font-weight: 800;
+    }
+  </style>
 </head>
+
 <body>
 <div class="app-shell">
   <header class="topbar">
-    <div class="brand"><div class="logo" aria-label="Логотип X">X</div><div><b>XLE VPN</b><small>ТВОЙ ИНТЕРНЕТ. ТВОИ ПРАВИЛА.</small></div></div>
+    <div class="brand">
+      <div class="logo" aria-label="Логотип X">X</div>
+      <div>
+        <b>XLE VPN</b>
+        <small>ТВОЙ ИНТЕРНЕТ. ТВОИ ПРАВИЛА.</small>
+      </div>
+    </div>
   </header>
+
   <main>
     <div id="homePage">
-    <section class="welcome">
-      <div class="welcome-copy"><span class="muted">Добро пожаловать,</span><h1 id="userName">Пользователь</h1></div>
-    </section>
+      <section class="welcome">
+        <div class="welcome-copy">
+          <span class="muted">Добро пожаловать,</span>
+          <h1 id="userName">Пользователь</h1>
+        </div>
+      </section>
 
-    <section class="subscription glass" id="planSection">
-      <div class="section-line">
-        <div><span class="eyebrow">МОЯ ПОДПИСКА</span><h2 id="planName">Нет активной подписки</h2></div>
-        <span class="status inactive" id="connectionStatus">Не активна</span>
-      </div>
-      <div class="days-block"><strong id="daysLeft">—</strong><span>до окончания подписки</span></div>
-      <div class="progress-track"><span class="progress-fill"></span></div>
-      <div class="subscription-foot"><label for="planSelect">Выберите тариф</label></div>
-      <select class="plan-select" id="planSelect">
-        <option value="">Выберите подходящий тариф</option>
-        <option value="1">1 месяц</option>
-        <option value="3">3 месяца</option>
-        <option value="6">6 месяцев</option>
-        <option value="12">12 месяцев</option>
-      </select>
-      <p class="sub-description" id="planDescription">Тариф можно будет оформить после подключения оплаты.</p>
-      <div class="subscription-buttons">
-        <button type="button" class="subscription-button primary" id="renewBtn">Продлить</button>
-        <button type="button" class="subscription-button" id="howToConnectBtn">Как подключить</button>
-      </div>
-      <div class="stats">
-        <article class="stat"><span class="stat-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M16 15h2"/></svg></span><small>Баланс</small><b id="balanceValue">—</b></article>
-        <article class="stat"><span class="stat-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg></span><small>Устройства</small><b id="deviceCount">—</b></article>
-      </div>
-      <div class="subscription-link">
-        <div class="section-line"><div><h3>Моя ссылка подключения</h3></div></div>
-        <div class="link-field" id="subscriptionLink">Ссылка появится после оформления подписки</div>
-      </div>
-    </section>
+      <section class="subscription glass" id="planSection">
+        <div class="section-line">
+          <div>
+            <span class="eyebrow">МОЯ ПОДПИСКА</span>
+            <h2 id="planName">Нет активной подписки</h2>
+          </div>
+          <span class="status inactive" id="connectionStatus">Не активна</span>
+        </div>
 
+        <div class="days-block">
+          <strong id="daysLeft">—</strong>
+          <span>до окончания подписки</span>
+        </div>
 
-    <section class="actions glass">
-      <div class="section-head"><h3>Быстрые действия</h3><span>УПРАВЛЕНИЕ</span></div>
-      <div class="action-grid">
-        <button class="action" id="paymentBtn"><i><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M2.5 9h19M6.5 15h4"/></svg></i><span>Пополнить баланс</span></button>
-        <button class="action" id="devicesBtn"><i><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg></i><span>Устройства</span></button>
-        <button class="action" id="serversBtn"><i><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.8 9h18.4M2.8 15h18.4M12 2.5a15 15 0 0 1 0 19M12 2.5a15 15 0 0 0 0 19"/></svg></i><span>Серверы</span></button>
-        <button class="action" id="instructionBtn"><i><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 4.5v17.5M8 6h8M8 10h8"/></svg></i><span>Инструкции</span></button>
-      </div>
-    </section>
+        <div class="progress-track">
+          <span class="progress-fill"></span>
+        </div>
 
-    <section class="support glass">
-      <div class="support-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></div>
-      <div><b>Нужна помощь?</b><p>Поддержка всегда на связи</p></div>
-      <button id="writeSupport">Написать <span>›</span></button>
-    </section>
-    <p class="activity-note" id="activityText">Добро пожаловать в XLE</p>
+        <div class="subscription-foot">
+          <label for="planSelect">Выберите срок подписки</label>
+        </div>
+
+        <select class="plan-select" id="planSelect">
+          <option value="">Выберите срок</option>
+          <option value="1">1 месяц</option>
+          <option value="3">3 месяца</option>
+          <option value="6">6 месяцев</option>
+          <option value="12">12 месяцев</option>
+        </select>
+
+        <div class="calculator">
+          <div class="calculator-heading">
+            Настройте подписку
+          </div>
+
+          <label class="calculator-label" for="deviceQuantity">
+            Количество устройств
+          </label>
+
+          <select
+            class="calculator-input"
+            id="deviceQuantity"
+          >
+            <option value="1">1 устройство</option>
+            <option value="2">2 устройства</option>
+            <option value="3">3 устройства</option>
+            <option value="4">4 устройства</option>
+            <option value="5">5 устройств</option>
+            <option value="6">6 устройств</option>
+            <option value="7">7 устройств</option>
+            <option value="8">8 устройств</option>
+            <option value="9">9 устройств</option>
+            <option value="10">10 устройств</option>
+          </select>
+
+          <div class="calculator-result">
+            <div class="calculator-total-row">
+              <span>Стоимость подписки</span>
+              <strong class="calculator-total" id="priceValue">—</strong>
+            </div>
+
+            <div class="calculator-discount" id="discountValue">
+              Выберите параметры подписки
+            </div>
+
+            <div class="calculator-details" id="priceDetails"></div>
+          </div>
+        </div>
+
+        <p class="sub-description" id="planDescription">
+          Выберите срок и количество устройств для расчёта стоимости.
+        </p>
+
+        <div class="subscription-buttons">
+          <button
+            type="button"
+            class="subscription-button primary"
+            id="renewBtn"
+          >
+            Продлить
+          </button>
+
+          <button
+            type="button"
+            class="subscription-button"
+            id="howToConnectBtn"
+          >
+            Как подключить
+          </button>
+        </div>
+
+        <div class="stats">
+          <article class="stat">
+            <span class="stat-icon">
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="15" rx="2"/>
+                <path d="M3 9h18M16 15h2"/>
+              </svg>
+            </span>
+            <small>Баланс</small>
+            <b id="balanceValue">—</b>
+          </article>
+
+          <article class="stat">
+            <span class="stat-icon">
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="2" width="12" height="20" rx="2"/>
+                <path d="M10 18h4"/>
+              </svg>
+            </span>
+            <small>Устройства</small>
+            <b id="deviceCount">—</b>
+          </article>
+        </div>
+
+        <div class="subscription-link">
+          <div class="section-line">
+            <div>
+              <h3>Моя ссылка подключения</h3>
+            </div>
+          </div>
+          <div class="link-field" id="subscriptionLink">
+            Ссылка появится после оформления подписки
+          </div>
+        </div>
+      </section>
+
+      <section class="actions glass">
+        <div class="section-head">
+          <h3>Быстрые действия</h3>
+          <span>УПРАВЛЕНИЕ</span>
+        </div>
+
+        <div class="action-grid">
+          <button class="action" id="paymentBtn">
+            <i>
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/>
+                <path d="M2.5 9h19M6.5 15h4"/>
+              </svg>
+            </i>
+            <span>Пополнить баланс</span>
+          </button>
+
+          <button class="action" id="serversBtn">
+            <i>
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9.5"/>
+                <path d="M2.8 9h18.4M2.8 15h18.4M12 2.5a15 15 0 0 1 0 19M12 2.5a15 15 0 0 0 0 19"/>
+              </svg>
+            </i>
+            <span>Серверы</span>
+          </button>
+
+          <button class="action" id="instructionBtn">
+            <i>
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22z"/>
+                <path d="M4 4.5v17.5M8 6h8M8 10h8"/>
+              </svg>
+            </i>
+            <span>Инструкции</span>
+          </button>
+
+          <button class="action" id="devicesBtn">
+            <i>
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="2" width="12" height="20" rx="2"/>
+                <path d="M10 18h4"/>
+              </svg>
+            </i>
+            <span>Устройства</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="support glass">
+        <div class="support-icon">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>
+          </svg>
+        </div>
+
+        <div>
+          <b>Нужна помощь?</b>
+          <p>Поддержка всегда на связи</p>
+        </div>
+
+        <button id="writeSupport">
+          Написать <span>›</span>
+        </button>
+      </section>
+
+      <p class="activity-note" id="activityText">
+        Добро пожаловать в XLE
+      </p>
     </div>
-    <section class="page-section glass" id="devicesPage" hidden>
-      <span class="eyebrow">УПРАВЛЕНИЕ ПОДКЛЮЧЕНИЯМИ</span>
-      <h2>Мои устройства</h2>
-      <p class="page-description">Здесь отображается количество устройств, подключённых к вашей подписке XLE VPN.</p>
-      <div class="page-info"><span>Подключено устройств</span><strong id="devicesPageCount">—</strong></div>
-      <p class="page-note">Управление отдельными устройствами станет доступно после подключения VPN-серверов.</p>
-    </section>
+
     <section class="page-section glass" id="paymentPage" hidden>
       <span class="eyebrow">УПРАВЛЕНИЕ СРЕДСТВАМИ</span>
       <h2>Оплата</h2>
-      <p class="page-description">Выберите тариф в разделе «Моя подписка» на главной странице, затем вернитесь сюда для оплаты.</p>
-      <div class="page-info"><span>Текущий баланс</span><strong id="paymentBalance">—</strong></div>
-      <button class="page-action" id="paymentPageBtn" type="button">Пополнить баланс</button>
-      <p class="page-note">Приём платежей пока не подключён. Оплата станет доступна после интеграции платёжной системы.</p>
+
+      <p class="page-description">
+        Проверьте выбранные параметры подписки перед оплатой.
+      </p>
+
+      <div class="page-info">
+        <span>Текущий баланс</span>
+        <strong id="paymentBalance">—</strong>
+      </div>
+
+      <div class="payment-summary">
+        <p>Выбранный тариф</p>
+        <strong id="paymentPlanSummary">Тариф не выбран</strong>
+
+        <p class="payment-total">
+          К оплате: <span id="paymentTotal">—</span>
+        </p>
+      </div>
+
+      <button
+        class="page-action"
+        id="paymentPageBtn"
+        type="button"
+      >
+        Перейти к оплате
+      </button>
+
+      <p class="page-note">
+        Приём платежей пока не подключён. Оплата станет доступна после интеграции платёжной системы.
+      </p>
     </section>
+
     <section class="page-section glass" id="instructionPage" hidden>
       <span class="eyebrow">НАСТРОЙКА ПОДКЛЮЧЕНИЯ</span>
       <h2>Инструкция</h2>
-      <p class="page-description">Здесь будут пошаговые инструкции по подключению XLE VPN на вашем устройстве.</p>
-      <div class="instruction-item"><strong>1. Получите ссылку подключения</strong><p>Оформите подписку — персональная ссылка появится в блоке «Моя ссылка подключения» на главной странице.</p></div>
-      <div class="instruction-item"><strong>2. Установите VPN-клиент</strong><p>Инструкции для Happ и v2rayTun появятся здесь после подготовки конфигураций.</p></div>
-      <div class="instruction-item"><strong>3. Добавьте подписку</strong><p>Скопируйте персональную ссылку и добавьте её в приложение. Подробные шаги будут добавлены отдельно.</p></div>
+
+      <p class="page-description">
+        Здесь будут пошаговые инструкции по подключению XLE VPN на вашем устройстве.
+      </p>
+
+      <div class="instruction-item">
+        <strong>1. Получите ссылку подключения</strong>
+        <p>
+          Оформите подписку — персональная ссылка появится в блоке «Моя ссылка подключения» на главной странице.
+        </p>
+      </div>
+
+      <div class="instruction-item">
+        <strong>2. Установите VPN-клиент</strong>
+        <p>
+          Инструкции для Happ и v2rayTun появятся здесь после подготовки конфигураций.
+        </p>
+      </div>
+
+      <div class="instruction-item">
+        <strong>3. Добавьте подписку</strong>
+        <p>
+          Скопируйте персональную ссылку и добавьте её в приложение. Подробные шаги будут добавлены отдельно.
+        </p>
+      </div>
     </section>
+
     <section class="page-section glass" id="serversPage" hidden>
       <span class="eyebrow">ИНФРАСТРУКТУРА</span>
       <h2>Серверы</h2>
-      <p class="page-description">Список доступных локаций появится после подключения VPN-серверов.</p>
+      <p class="page-description">
+        Список доступных локаций появится после подключения VPN-серверов.
+      </p>
     </section>
   </main>
+
   <nav class="bottom-nav">
-    <button class="active" data-tab="home"><i><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></i><span>Главная</span></button>
-    <button data-tab="payment"><i><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M2.5 9h19M6.5 15h4"/></svg></i><span>Оплата</span></button>
-    <button data-tab="servers"><i><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.8 9h18.4M2.8 15h18.4M12 2.5a15 15 0 0 1 0 19M12 2.5a15 15 0 0 0 0 19"/></svg></i><span>Серверы</span></button>
-    <button data-tab="instruction"><i><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 4.5v17.5M8 6h8M8 10h8"/></svg></i><span>Инструкция</span></button>
+    <button class="active" data-tab="home">
+      <i>
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>
+        </svg>
+      </i>
+      <span>Главная</span>
+    </button>
+
+    <button data-tab="payment">
+      <i>
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/>
+          <path d="M2.5 9h19M6.5 15h4"/>
+        </svg>
+      </i>
+      <span>Оплата</span>
+    </button>
+
+    <button data-tab="servers">
+      <i>
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9.5"/>
+          <path d="M2.8 9h18.4M2.8 15h18.4M12 2.5a15 15 0 0 1 0 19M12 2.5a15 15 0 0 0 0 19"/>
+        </svg>
+      </i>
+      <span>Серверы</span>
+    </button>
+
+    <button data-tab="instruction">
+      <i>
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22z"/>
+          <path d="M4 4.5v17.5M8 6h8M8 10h8"/>
+        </svg>
+      </i>
+      <span>Инструкция</span>
+    </button>
   </nav>
 </div>
+
 <div class="toast" id="toast" role="status"></div>
+
 <script src="./assets/app.js"></script>
 </body>
 </html>
