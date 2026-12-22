@@ -143,6 +143,20 @@
     }
     .instruction-item ol { margin:8px 0 0 18px; color:#8792a7; font-size:11px; line-height:1.7; }
     .page-section[hidden] { display:none!important; }
+    .purchase-panel { padding:0; border:0; background:transparent; }
+    .duration-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+    .duration-option { display:flex; flex-direction:column; align-items:flex-start; gap:5px; min-height:67px; padding:12px; text-align:left; color:#dce3ef; background:#111927; border:1px solid rgba(143,164,199,.14); border-radius:12px; }
+    .duration-option strong { font-size:13px; font-weight:650; }
+    .duration-option small { color:#8995a9; font-size:10px; }
+    .duration-option.active { background:rgba(89,119,170,.19); border-color:rgba(132,163,218,.58); box-shadow:inset 0 0 0 1px rgba(132,163,218,.12); }
+    .device-picker { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:22px; padding:15px 0; border-top:1px solid rgba(143,164,199,.12); border-bottom:1px solid rgba(143,164,199,.12); }
+    .device-picker strong,.device-picker small { display:block; }
+    .device-picker strong { font-size:12px; }
+    .device-picker small { margin-top:5px; color:#8995a9; font-size:10px; }
+    .device-stepper { display:flex; align-items:center; gap:13px; }
+    .device-stepper button { width:34px; height:34px; border:1px solid rgba(143,164,199,.2); border-radius:10px; background:#151f2f; color:#f0f3f9; font-size:20px; line-height:1; }
+    .device-stepper output { min-width:16px; text-align:center; font-size:15px; font-weight:700; font-variant-numeric:tabular-nums; }
+    @media(max-width:350px) { .duration-option { padding:10px; } .duration-option strong { font-size:12px; } }
 
   </style>
 </head>
@@ -254,35 +268,36 @@
         <strong id="paymentBalance">—</strong>
       </div>
 
-      <div class="calculator">
-        <div class="calculator-heading">Выберите тариф</div>
-        <label class="calculator-label" for="planSelect">Срок подписки</label>
-        <select class="calculator-input" id="planSelect">
-          <option value="">Выберите срок</option>
-          <option value="1">1 месяц</option>
-          <option value="3">3 месяца</option>
-          <option value="6">6 месяцев</option>
-          <option value="12">12 месяцев</option>
-        </select>
-        <label class="calculator-label" for="deviceQuantity">Количество устройств</label>
-        <select class="calculator-input" id="deviceQuantity">
-          <option value="1">1 устройство</option>
-          <option value="2">2 устройств</option>
-          <option value="3">3 устройств</option>
-          <option value="4">4 устройств</option>
-          <option value="5">5 устройств</option>
-          <option value="6">6 устройств</option>
-          <option value="7">7 устройств</option>
-          <option value="8">8 устройств</option>
-          <option value="9">9 устройств</option>
-          <option value="10">10 устройств</option>
-        </select>
+      <div class="calculator purchase-panel">
+        <div class="calculator-heading">Параметры подписки</div>
+        <span class="calculator-label">Срок действия</span>
+        <div class="duration-options" role="group" aria-label="Срок подписки">
+          <button type="button" class="duration-option active" data-months="1"><strong>1 месяц</strong><small>95 ₽ / устройство</small></button>
+          <button type="button" class="duration-option" data-months="3"><strong>3 месяца</strong><small>240 ₽ / устройство</small></button>
+          <button type="button" class="duration-option" data-months="6"><strong>6 месяцев</strong><small>430 ₽ / устройство</small></button>
+          <button type="button" class="duration-option" data-months="12"><strong>12 месяцев</strong><small>760 ₽ / устройство</small></button>
+        </div>
+        <input type="hidden" id="planSelect" value="1">
+
+        <div class="device-picker">
+          <div>
+            <strong>Количество устройств</strong>
+            <small>Можно подключить до 10 устройств</small>
+          </div>
+          <div class="device-stepper">
+            <button type="button" id="deviceMinus" aria-label="Уменьшить количество">−</button>
+            <output id="deviceQuantityValue">1</output>
+            <button type="button" id="devicePlus" aria-label="Увеличить количество">+</button>
+          </div>
+        </div>
+        <input type="hidden" id="deviceQuantity" value="1">
+
         <div class="calculator-result">
           <div class="calculator-total-row">
-            <span>Стоимость подписки</span>
-            <strong class="calculator-total" id="priceValue">—</strong>
+            <span>К оплате</span>
+            <strong class="calculator-total" id="priceValue">95 ₽</strong>
           </div>
-          <div class="calculator-discount" id="discountValue">Выберите срок подписки</div>
+          <div class="calculator-discount" id="discountValue">Выберите количество устройств — скидка применится автоматически</div>
           <div class="calculator-details" id="priceDetails"></div>
         </div>
       </div>
