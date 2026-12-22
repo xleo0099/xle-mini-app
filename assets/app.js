@@ -118,6 +118,15 @@
 
   async function loadAccount() {
     const initData = getInitData();
+    const telegramProfile = tg?.initDataUnsafe?.user || {};
+    const telegramDisplayName = [
+      telegramProfile.first_name,
+      telegramProfile.last_name
+    ].filter(Boolean).join(" ").trim();
+
+    if (telegramDisplayName) {
+      setText("userName", telegramDisplayName);
+    }
 
     if (!initData) {
       setText(
@@ -151,8 +160,8 @@
         tg?.initDataUnsafe?.user || {};
 
       const firstName =
-        data.user?.first_name ||
         telegramUser.first_name ||
+        data.user?.first_name ||
         "";
 
       const lastName =
