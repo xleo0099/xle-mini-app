@@ -198,83 +198,69 @@
           : String(deviceCount)
       );
 
-      const subscription = data.subscription;
+      const subscription = data.subscription || null;
+      const expiryValue = subscription?.expires_at || subscription?.ends_at || null;
+      const expiryDate = expiryValue ? formatDate(expiryValue) : "—";
+      const subscriptionStatus = String(subscription?.status || "").toLowerCase();
+      const expiredByDate = expiryValue && new Date(expiryValue).getTime() <= Date.now();
+      const isActive = subscriptionStatus === "active" && !expiredByDate;
+      const hasExpired = Boolean(subscription) && (
+        subscriptionStatus === "expired" ||
+        subscriptionStatus === "inactive" ||
+        expiredByDate
+      );
 
-      if (
-        subscription &&
-        subscription.status === "active"
-      ) {
-        setText(
-          "planName",
-          subscription.plan || "Активная подписка"
-        );
+      const rawPlan = subscription?.plan_name || subscription?.name || subscription?.plan || subscription?.plan_code || "";
+      const planLabels = {
+        basic: "Базовый",
+        base: "Базовый",
+        standard: "Базовый",
+        test_30: "Тестовый тариф"
+      };
+      const planName = rawPlan
+        ? (planLabels[String(rawPlan).toLowerCase()] || String(rawPlan).replaceAll("_", " "))
+        : "Базовый";
+      setText("planName", planName);
 
+      const statusElement = $("connectionStatus");
+      statusElement?.classList.toggle("active", Boolean(isActive));
+      statusElement?.classList.toggle("inactive", !isActive);
+
+      if (isActive) {
         setText("connectionStatus", "Активна");
-
+        setText("daysLeft", daysUntil(expiryValue));
+        setText("daysLabel", "до окончания подписки");
         setText(
           "planDescription",
-          subscription.expires_at
-            ? "Действует до " +
-              formatDate(subscription.expires_at)
-            : "Подписка активна"
+          expiryValue ? "Действует до " + expiryDate : "Подписка активна"
         );
-
+        setText("activityText", "Подписка XLE активна");
+      } else if (hasExpired) {
+        setText("connectionStatus", "Истекла");
+        setText("daysLeft", "Истекла");
+        setText("daysLabel", "дата окончания");
         setText(
-          "daysLeft",
-          daysUntil(subscription.expires_at)
+          "planDescription",
+          expiryValue ? "Подписка закончилась " + expiryDate : "Срок действия подписки завершён."
         );
-
-        setText(
-          "activityText",
-          "Подписка XLE активна"
-        );
-
-        $("connectionStatus")?.classList.remove(
-          "inactive"
-        );
-
-        $("connectionStatus")?.classList.add(
-          "active"
-        );
+        setText("activityText", "Срок подписки истёк. Продлите её, чтобы восстановить доступ.");
       } else {
-        setText(
-          "planName",
-          "Нет активной подписки"
-        );
-
-        setText(
-          "planDescription",
-          "Нажмите «Продлить», чтобы выбрать новый тариф."
-        );
-
-        setText("daysLeft", "—");
         setText("connectionStatus", "Не активна");
-
-        setText(
-          "activityText",
-          "Активная подписка не найдена"
-        );
-
-        $("connectionStatus")?.classList.remove(
-          "active"
-        );
-
-        $("connectionStatus")?.classList.add(
-          "inactive"
-        );
+        setText("daysLeft", "—");
+        setText("daysLabel", "нет активного срока");
+        setText("planDescription", "У вас пока нет активной подписки. Выберите тариф в разделе оплаты.");
+        setText("activityText", "Активная подписка не найдена");
       }
 
-      if (data.subscription_url) {
-        setText(
-          "subscriptionLink",
-          data.subscription_url
-        );
-      } else {
-        setText(
-          "subscriptionLink",
-          "Ссылка появится после оформления подписки"
-        );
-      }
+      const subscriptionUrl = data.subscription_url || subscription?.subscription_url || subscription?.url || "";
+      setText(
+        "subscriptionLink",
+        subscriptionUrl || "Персональная ссылка появится после подключения выдачи ключей."
+      );
+      document.body.dataset.subscriptionUrl = subscriptionUrl;
+
+      setText("devicesPageCount", String(deviceCount));
+
     } catch (error) {
       console.error("XLE account error:", error);
 
@@ -349,7 +335,8 @@
       home: "homePage",
       payment: "paymentPage",
       servers: "serversPage",
-      instruction: "instructionPage"
+      instruction: "instructionPage",
+      devices: "devicesPage"
     };
 
     if (!pages[page]) {
@@ -383,6 +370,41 @@
     });
   }
 
+  async function copySubscriptionLink() {
+    const url = document.body.dataset.subscriptionUrl || "";
+    if (!url) {
+      toast("Персональная ссылка пока не выдана");
+      return;
+    }
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url);
+      } else {
+        const field = document.createElement("textarea");
+        field.value = url;
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
+        document.execCommand("copy");
+        field.remove();
+      }
+      toast("Ссылка скопирована");
+    } catch (_) {
+      toast("Не удалось скопировать ссылку");
+    }
+  }
+
+  function startConnection() {
+    const url = document.body.dataset.subscriptionUrl || "";
+    if (!url) {
+      toast("Ссылка подключения пока недоступна");
+      return;
+    }
+    copySubscriptionLink();
+    toast("Ссылка скопирована. Откройте Happ или v2rayTun и добавьте её по URL.");
+  }
+
   document.querySelectorAll(
     ".bottom-nav button[data-tab]"
   ).forEach(button => {
@@ -391,10 +413,13 @@
     });
   });
 
-  $("renewBtn")?.addEventListener(
-    "click",
-    () => showPage("payment")
-  );
+  $("renewBtn")?.addEventListener("click", () => showPage("payment"));
+  $("paymentBtn")?.addEventListener("click", () => showPage("payment"));
+  $("serversBtn")?.addEventListener("click", () => showPage("servers"));
+  $("instructionBtn")?.addEventListener("click", () => showPage("instruction"));
+  $("devicesBtn")?.addEventListener("click", () => showPage("devices"));
+  $("copySubscriptionBtn")?.addEventListener("click", copySubscriptionLink);
+  $("connectSubscriptionBtn")?.addEventListener("click", startConnection);
 
   $("howToConnectBtn")?.addEventListener(
     "click",
