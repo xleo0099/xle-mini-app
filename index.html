@@ -149,57 +149,6 @@
           <span class="progress-fill"></span>
         </div>
 
-        <div class="subscription-foot">
-          <label for="planSelect">Выберите срок подписки</label>
-        </div>
-
-        <select class="plan-select" id="planSelect">
-          <option value="">Выберите срок</option>
-          <option value="1">1 месяц</option>
-          <option value="3">3 месяца</option>
-          <option value="6">6 месяцев</option>
-          <option value="12">12 месяцев</option>
-        </select>
-
-        <div class="calculator">
-          <div class="calculator-heading">
-            Настройте подписку
-          </div>
-
-          <label class="calculator-label" for="deviceQuantity">
-            Количество устройств
-          </label>
-
-          <select
-            class="calculator-input"
-            id="deviceQuantity"
-          >
-            <option value="1">1 устройство</option>
-            <option value="2">2 устройства</option>
-            <option value="3">3 устройства</option>
-            <option value="4">4 устройства</option>
-            <option value="5">5 устройств</option>
-            <option value="6">6 устройств</option>
-            <option value="7">7 устройств</option>
-            <option value="8">8 устройств</option>
-            <option value="9">9 устройств</option>
-            <option value="10">10 устройств</option>
-          </select>
-
-          <div class="calculator-result">
-            <div class="calculator-total-row">
-              <span>Стоимость подписки</span>
-              <strong class="calculator-total" id="priceValue">—</strong>
-            </div>
-
-            <div class="calculator-discount" id="discountValue">
-              Выберите параметры подписки
-            </div>
-
-            <div class="calculator-details" id="priceDetails"></div>
-          </div>
-        </div>
-
         <p class="sub-description" id="planDescription">
           Выберите срок и количество устройств для расчёта стоимости.
         </p>
@@ -222,89 +171,8 @@
           </button>
         </div>
 
-        <div class="stats">
-          <article class="stat">
-            <span class="stat-icon">
-              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="5" width="18" height="15" rx="2"/>
-                <path d="M3 9h18M16 15h2"/>
-              </svg>
-            </span>
-            <small>Баланс</small>
-            <b id="balanceValue">—</b>
-          </article>
+        <p class="sub-description">Устройства: <strong id="deviceCount">—</strong></p>
 
-          <article class="stat">
-            <span class="stat-icon">
-              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="6" y="2" width="12" height="20" rx="2"/>
-                <path d="M10 18h4"/>
-              </svg>
-            </span>
-            <small>Устройства</small>
-            <b id="deviceCount">—</b>
-          </article>
-        </div>
-
-        <div class="subscription-link">
-          <div class="section-line">
-            <div>
-              <h3>Моя ссылка подключения</h3>
-            </div>
-          </div>
-          <div class="link-field" id="subscriptionLink">
-            Ссылка появится после оформления подписки
-          </div>
-        </div>
-      </section>
-
-      <section class="actions glass">
-        <div class="section-head">
-          <h3>Быстрые действия</h3>
-          <span>УПРАВЛЕНИЕ</span>
-        </div>
-
-        <div class="action-grid">
-          <button class="action" id="paymentBtn">
-            <i>
-              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/>
-                <path d="M2.5 9h19M6.5 15h4"/>
-              </svg>
-            </i>
-            <span>Пополнить баланс</span>
-          </button>
-
-          <button class="action" id="serversBtn">
-            <i>
-              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9.5"/>
-                <path d="M2.8 9h18.4M2.8 15h18.4M12 2.5a15 15 0 0 1 0 19M12 2.5a15 15 0 0 0 0 19"/>
-              </svg>
-            </i>
-            <span>Серверы</span>
-          </button>
-
-          <button class="action" id="instructionBtn">
-            <i>
-              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22z"/>
-                <path d="M4 4.5v17.5M8 6h8M8 10h8"/>
-              </svg>
-            </i>
-            <span>Инструкции</span>
-          </button>
-
-          <button class="action" id="devicesBtn">
-            <i>
-              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="6" y="2" width="12" height="20" rx="2"/>
-                <path d="M10 18h4"/>
-              </svg>
-            </i>
-            <span>Устройства</span>
-          </button>
-        </div>
       </section>
 
       <section class="support glass">
@@ -331,7 +199,7 @@
 
     <section class="page-section glass" id="paymentPage" hidden>
       <span class="eyebrow">УПРАВЛЕНИЕ СРЕДСТВАМИ</span>
-      <h2>Оплата</h2>
+      <h2>Продление подписки</h2>
 
       <p class="page-description">
         Проверьте выбранные параметры подписки перед оплатой.
@@ -342,13 +210,37 @@
         <strong id="paymentBalance">—</strong>
       </div>
 
-      <div class="payment-summary">
-        <p>Выбранный тариф</p>
-        <strong id="paymentPlanSummary">Тариф не выбран</strong>
-
-        <p class="payment-total">
-          К оплате: <span id="paymentTotal">—</span>
-        </p>
+      <div class="calculator">
+        <div class="calculator-heading">Настройте подписку</div>
+        <label class="calculator-label" for="planSelect">Срок подписки</label>
+        <select class="calculator-input" id="planSelect">
+          <option value="">Выберите срок</option>
+          <option value="1">1 месяц</option>
+          <option value="3">3 месяца</option>
+          <option value="6">6 месяцев</option>
+          <option value="12">12 месяцев</option>
+        </select>
+        <label class="calculator-label" for="deviceQuantity">Количество устройств</label>
+        <select class="calculator-input" id="deviceQuantity">
+          <option value="1">1 устройство</option>
+          <option value="2">2 устройства</option>
+          <option value="3">3 устройства</option>
+          <option value="4">4 устройства</option>
+          <option value="5">5 устройств</option>
+          <option value="6">6 устройств</option>
+          <option value="7">7 устройств</option>
+          <option value="8">8 устройств</option>
+          <option value="9">9 устройств</option>
+          <option value="10">10 устройств</option>
+        </select>
+        <div class="calculator-result">
+          <div class="calculator-total-row">
+            <span>Стоимость подписки</span>
+            <strong class="calculator-total" id="priceValue">—</strong>
+          </div>
+          <div class="calculator-discount" id="discountValue">Выберите параметры подписки</div>
+          <div class="calculator-details" id="priceDetails"></div>
+        </div>
       </div>
 
       <button
@@ -356,11 +248,11 @@
         id="paymentPageBtn"
         type="button"
       >
-        Перейти к оплате
+        Продолжить
       </button>
 
       <p class="page-note">
-        Приём платежей пока не подключён. Оплата станет доступна после интеграции платёжной системы.
+        Расчёт стоимости готов. Приём платежей подключим отдельным этапом.
       </p>
     </section>
 
@@ -420,7 +312,7 @@
           <path d="M2.5 9h19M6.5 15h4"/>
         </svg>
       </i>
-      <span>Оплата</span>
+      <span>Продлить</span>
     </button>
 
     <button data-tab="servers">
