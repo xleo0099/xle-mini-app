@@ -14,7 +14,6 @@
 
   let toastTimer;
   let currentPricing = null;
-  let pricingRequestId = 0;
 
   const priceFormatter = new Intl.NumberFormat("ru-RU", {
     maximumFractionDigits: 0
