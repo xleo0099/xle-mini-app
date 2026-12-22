@@ -107,6 +107,43 @@
       font-size: 22px;
       font-weight: 800;
     }
+
+    .home-device-row {
+      display:flex; align-items:center; justify-content:space-between;
+      margin:18px 0 2px; padding:13px 14px;
+      border:1px solid rgba(143,164,199,.12); border-radius:12px;
+      background:rgba(255,255,255,.025); font-size:12px;
+    }
+    .home-device-row span { color:#8792a7; }
+    .home-device-row strong { color:#f0f3f9; font-size:15px; }
+    .connection-card {
+      margin-top:14px; padding:15px; border:1px solid rgba(143,164,199,.13);
+      border-radius:14px; background:rgba(255,255,255,.025);
+    }
+    .connection-card h3 { font-size:13px; margin-bottom:7px; }
+    .connection-card p { color:#8792a7; font-size:10px; line-height:1.5; }
+    .connection-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:11px; }
+    .connection-actions button {
+      min-height:40px; padding:9px; border:1px solid rgba(143,164,199,.17);
+      border-radius:10px; background:#151d2b; color:#e5ebf5; font-size:11px;
+    }
+    .connection-actions button.primary { background:#202d42; }
+    .quick-actions { margin-top:14px; }
+    .quick-actions .action-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .page-section .calculator { margin-top:18px; }
+    .payment-methods {
+      margin-top:18px; padding:15px; border:1px solid rgba(143,164,199,.13);
+      border-radius:13px; background:rgba(255,255,255,.025);
+    }
+    .payment-methods h3 { font-size:13px; margin-bottom:7px; }
+    .payment-methods p { color:#8792a7; font-size:11px; line-height:1.55; }
+    .server-empty {
+      margin-top:18px; padding:18px; border:1px dashed rgba(143,164,199,.2);
+      border-radius:13px; color:#8792a7; font-size:11px; line-height:1.6;
+    }
+    .instruction-item ol { margin:8px 0 0 18px; color:#8792a7; font-size:11px; line-height:1.7; }
+    .page-section[hidden] { display:none!important; }
+
   </style>
 </head>
 
@@ -135,75 +172,82 @@
         <div class="section-line">
           <div>
             <span class="eyebrow">МОЯ ПОДПИСКА</span>
-            <h2 id="planName">Нет активной подписки</h2>
+            <h2 id="planName">Базовый</h2>
           </div>
           <span class="status inactive" id="connectionStatus">Не активна</span>
         </div>
 
         <div class="days-block">
           <strong id="daysLeft">—</strong>
-          <span>до окончания подписки</span>
-        </div>
-
-        <div class="progress-track">
-          <span class="progress-fill"></span>
+          <span id="daysLabel">до окончания подписки</span>
         </div>
 
         <p class="sub-description" id="planDescription">
-          Информация о вашей текущей подписке.
+          Информация о вашей подписке появится здесь.
         </p>
 
-        <div class="subscription-buttons">
-          <button
-            type="button"
-            class="subscription-button primary"
-            id="renewBtn"
-          >
-            Продлить
-          </button>
-
-          <button
-            type="button"
-            class="subscription-button"
-            id="howToConnectBtn"
-          >
-            Как подключить
-          </button>
+        <div class="home-device-row">
+          <span>Устройства</span>
+          <strong id="deviceCount">0</strong>
         </div>
 
-        <p class="sub-description">Устройства: <strong id="deviceCount">—</strong></p>
+        <div class="connection-card">
+          <h3>Ключ для подключения</h3>
+          <p>Скопируйте ссылку и добавьте её в приложение Happ или v2rayTun.</p>
+          <div class="link-field" id="subscriptionLink">Ссылка появится после оформления подписки</div>
+          <div class="connection-actions">
+            <button type="button" id="copySubscriptionBtn">Скопировать</button>
+            <button type="button" class="primary" id="connectSubscriptionBtn">Подключить</button>
+          </div>
+        </div>
 
+        <div class="subscription-buttons">
+          <button type="button" class="subscription-button primary" id="renewBtn">Продлить подписку</button>
+          <button type="button" class="subscription-button" id="howToConnectBtn">Как подключить</button>
+        </div>
+      </section>
+
+      <section class="actions glass quick-actions">
+        <div class="section-head">
+          <h3>Быстрые действия</h3>
+          <span>УПРАВЛЕНИЕ</span>
+        </div>
+
+        <div class="action-grid">
+          <button class="action" id="paymentBtn">
+            <i><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M2.5 9h19M6.5 15h4"/></svg></i>
+            <span>Пополнить баланс</span>
+          </button>
+          <button class="action" id="serversBtn">
+            <i><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.8 9h18.4M2.8 15h18.4M12 2.5a15 15 0 0 1 0 19M12 2.5a15 15 0 0 0 0 19"/></svg></i>
+            <span>Серверы</span>
+          </button>
+          <button class="action" id="instructionBtn">
+            <i><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 4.5v17.5M8 6h8M8 10h8"/></svg></i>
+            <span>Инструкции</span>
+          </button>
+          <button class="action" id="devicesBtn">
+            <i><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg></i>
+            <span>Устройства</span>
+          </button>
+        </div>
       </section>
 
       <section class="support glass">
         <div class="support-icon">
-          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>
-          </svg>
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>
         </div>
-
-        <div>
-          <b>Нужна помощь?</b>
-          <p>Поддержка всегда на связи</p>
-        </div>
-
-        <button id="writeSupport">
-          Написать <span>›</span>
-        </button>
+        <div><b>Нужна помощь?</b><p>Поддержка всегда на связи</p></div>
+        <button id="writeSupport">Написать <span>›</span></button>
       </section>
 
-      <p class="activity-note" id="activityText">
-        Добро пожаловать в XLE
-      </p>
+      <p class="activity-note" id="activityText">Добро пожаловать в XLE</p>
     </div>
 
     <section class="page-section glass" id="paymentPage" hidden>
-      <span class="eyebrow">УПРАВЛЕНИЕ СРЕДСТВАМИ</span>
+      <span class="eyebrow">ТАРИФЫ И ОПЛАТА</span>
       <h2>Продление подписки</h2>
-
-      <p class="page-description">
-        Проверьте выбранные параметры подписки перед оплатой.
-      </p>
+      <p class="page-description">Выберите срок и количество устройств. Итоговая стоимость рассчитывается автоматически.</p>
 
       <div class="page-info">
         <span>Текущий баланс</span>
@@ -211,7 +255,7 @@
       </div>
 
       <div class="calculator">
-        <div class="calculator-heading">Настройте подписку</div>
+        <div class="calculator-heading">Выберите тариф</div>
         <label class="calculator-label" for="planSelect">Срок подписки</label>
         <select class="calculator-input" id="planSelect">
           <option value="">Выберите срок</option>
@@ -223,9 +267,9 @@
         <label class="calculator-label" for="deviceQuantity">Количество устройств</label>
         <select class="calculator-input" id="deviceQuantity">
           <option value="1">1 устройство</option>
-          <option value="2">2 устройства</option>
-          <option value="3">3 устройства</option>
-          <option value="4">4 устройства</option>
+          <option value="2">2 устройств</option>
+          <option value="3">3 устройств</option>
+          <option value="4">4 устройств</option>
           <option value="5">5 устройств</option>
           <option value="6">6 устройств</option>
           <option value="7">7 устройств</option>
@@ -238,52 +282,66 @@
             <span>Стоимость подписки</span>
             <strong class="calculator-total" id="priceValue">—</strong>
           </div>
-          <div class="calculator-discount" id="discountValue">Выберите параметры подписки</div>
+          <div class="calculator-discount" id="discountValue">Выберите срок подписки</div>
           <div class="calculator-details" id="priceDetails"></div>
         </div>
       </div>
 
-      <p class="page-note">
-        Расчёт стоимости готов. Приём платежей подключим отдельным этапом.
-      </p>
+      <div class="payment-methods">
+        <h3>Способ оплаты</h3>
+        <p>Способы оплаты появятся здесь после подключения платёжной системы. Сейчас оформить и оплатить подписку через кабинет ещё нельзя.</p>
+      </div>
     </section>
 
     <section class="page-section glass" id="instructionPage" hidden>
       <span class="eyebrow">НАСТРОЙКА ПОДКЛЮЧЕНИЯ</span>
-      <h2>Инструкция</h2>
-
-      <p class="page-description">
-        Здесь будут пошаговые инструкции по подключению XLE VPN на вашем устройстве.
-      </p>
+      <h2>Как подключить XLE VPN</h2>
+      <p class="page-description">Для подключения понадобится персональная ссылка из вашего личного кабинета и VPN-клиент.</p>
 
       <div class="instruction-item">
-        <strong>1. Получите ссылку подключения</strong>
-        <p>
-          Оформите подписку — персональная ссылка появится в блоке «Моя ссылка подключения» на главной странице.
-        </p>
+        <strong>Шаг 1. Получите персональную ссылку</strong>
+        <ol>
+          <li>Откройте главную страницу кабинета.</li>
+          <li>В карточке подписки найдите блок «Ключ для подключения».</li>
+          <li>Нажмите «Скопировать».</li>
+        </ol>
       </div>
-
       <div class="instruction-item">
-        <strong>2. Установите VPN-клиент</strong>
-        <p>
-          Инструкции для Happ и v2rayTun появятся здесь после подготовки конфигураций.
-        </p>
+        <strong>Шаг 2. Установите приложение</strong>
+        <p>Установите Happ или v2rayTun на устройство, которое хотите подключить.</p>
       </div>
-
       <div class="instruction-item">
-        <strong>3. Добавьте подписку</strong>
-        <p>
-          Скопируйте персональную ссылку и добавьте её в приложение. Подробные шаги будут добавлены отдельно.
-        </p>
+        <strong>Шаг 3. Добавьте подписку в приложение</strong>
+        <ol>
+          <li>Откройте Happ или v2rayTun.</li>
+          <li>Найдите добавление конфигурации или подписки по ссылке (URL).</li>
+          <li>Вставьте скопированную ссылку и подтвердите добавление.</li>
+        </ol>
       </div>
+      <div class="instruction-item">
+        <strong>Шаг 4. Обновите список серверов</strong>
+        <p>Если приложение предлагает обновить подписку или конфигурацию, выполните обновление. Дождитесь загрузки доступных серверов.</p>
+      </div>
+      <div class="instruction-item">
+        <strong>Шаг 5. Подключитесь</strong>
+        <p>Выберите доступный сервер в приложении и нажмите кнопку подключения. При первом подключении подтвердите системный запрос на создание VPN-соединения.</p>
+      </div>
+      <p class="page-note">Если ссылка ещё не отображается, значит выдача персональных ключей пока не подключена. Обратитесь в поддержку: @xle_support.</p>
     </section>
 
     <section class="page-section glass" id="serversPage" hidden>
-      <span class="eyebrow">ИНФРАСТРУКТУРА</span>
+      <span class="eyebrow">ИНФРАСТРУКТУРА XLE</span>
       <h2>Серверы</h2>
-      <p class="page-description">
-        Список доступных локаций появится после подключения VPN-серверов.
-      </p>
+      <p class="page-description">Здесь будут отображаться все доступные локации и их состояние.</p>
+      <div class="server-empty" id="serverList">VPN-серверы ещё не подключены. Список стран и локаций появится после настройки серверной инфраструктуры.</div>
+    </section>
+
+    <section class="page-section glass" id="devicesPage" hidden>
+      <span class="eyebrow">УПРАВЛЕНИЕ ДОСТУПОМ</span>
+      <h2>Устройства</h2>
+      <p class="page-description">Количество устройств, подключённых к вашей подписке.</p>
+      <div class="page-info"><span>Используется устройств</span><strong id="devicesPageCount">0</strong></div>
+      <p class="page-note">Управление отдельными устройствами появится после подключения VPN-панели и синхронизации клиентов.</p>
     </section>
   </main>
 
@@ -304,7 +362,7 @@
           <path d="M2.5 9h19M6.5 15h4"/>
         </svg>
       </i>
-      <span>Продлить</span>
+      <span>Оплата</span>
     </button>
 
     <button data-tab="servers">
